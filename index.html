@@ -1,0 +1,40 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bunny Sudoku</title>
+<style>
+*{box-sizing:border-box}body{--ink:#24464a;--pop:#86e2c3;--deep:#187859;--paper:#fff;--line:#cddedc;--soft:color-mix(in srgb,var(--pop) 17%,var(--paper));margin:0;background:radial-gradient(color-mix(in srgb,var(--line) 40%,transparent) 1px,transparent 1.4px) center/24px 24px,var(--paper);color:var(--ink);font:700 16px 'Segoe UI',sans-serif;text-align:center;user-select:none}
+[hidden]{display:none!important}button{font:inherit;color:inherit;background:var(--paper);border:1.5px solid var(--line);border-radius:16px;box-shadow:0 3px var(--line);padding:10px;cursor:pointer;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:8px}button:hover{filter:brightness(.96)}button:active{transform:translateY(2px);box-shadow:none}svg{width:23px;height:23px;flex:none}header{position:absolute;top:max(16px,env(safe-area-inset-top));left:4%;right:4%;display:flex;gap:12px;z-index:1}#sound{margin-left:auto}
+main{min-height:100svh;display:grid;place-items:center;padding:78px 0 24px}
+#menu{width:min(300px,80vw)}h1{font:1000 min(74px,16vw,10svh)/1.08 'Segoe UI Black','Arial Rounded MT Bold',sans-serif;letter-spacing:-.025em;margin:0;text-shadow:0 4px var(--soft)}h1 span{display:inline-block;transform:rotate(-6deg);color:var(--deep)}
+#bunny{width:100%;height:min(32svh,265px);display:block;margin:10px auto 20px}
+.primary,.secondary{width:100%;font-size:19px;border:none;border-radius:21px;padding:16px;margin-bottom:16px;background:var(--pop);color:#203e42;box-shadow:0 5px color-mix(in srgb,var(--pop),#24464a 32%)}
+.secondary{background:#ffda83;box-shadow:0 5px #dca954}
+#help{border:none;box-shadow:none;color:var(--deep);font-size:15px}
+dialog{background:var(--paper);color:inherit;border:1px solid var(--line);border-radius:26px;width:min(360px,90vw);padding:26px;box-shadow:0 12px 60px #19343922}dialog::backdrop{background:#14393f55;backdrop-filter:blur(5px)}h2{margin:0 0 22px}dialog button{width:100%;margin-bottom:12px;padding:13px}dialog p{line-height:1.55;font-weight:500;text-align:left}i{width:21px;height:21px;border-radius:50%}
+#play{width:min(94vw,60svh,530px);min-width:min(94vw,300px)}.row{display:flex;align-items:center;justify-content:space-between;gap:4px}#board{display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);aspect-ratio:1;border:2px solid var(--ink);border-radius:13px;overflow:hidden;margin:13px 0;background:var(--paper);container-type:inline-size}
+#board button{border:none;border-radius:0;box-shadow:none;padding:0;font-size:6cqw;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:none}
+#board :nth-child(3n){border-right:2px solid var(--ink)}#board :nth-child(9n){border-right:none}
+#board :is(:nth-child(n+19):nth-child(-n+27),:nth-child(n+46):nth-child(-n+54)){border-bottom:2px solid var(--ink)}#board :nth-child(n+73){border-bottom:none}
+.peer{background:var(--soft)}.same{background:color-mix(in srgb,var(--pop) 45%,var(--paper))}.active{background:var(--pop);color:#203e42}.entered{color:var(--deep)}.bad{color:#cb304a;background:#ffe0e6}.notes{display:grid;grid-template-columns:repeat(3,1fr);width:100%;font-size:2.8cqw;line-height:1.2}
+#keys button,#actions button{flex:1;padding:10px 0;border-radius:11px}#keys button{font-size:clamp(17px,3vh,25px);background:var(--soft)}#actions{margin-bottom:14px}#actions button{flex-direction:column;font-size:13px;gap:3px;border:none;box-shadow:none;padding:6px}#time{font-variant-numeric:tabular-nums}#pause{padding:6px;border-radius:11px}
+@media(min-width:600px) and (max-height:720px){main{padding:16px 0}#play{width: min(88vw,900px);display:grid;grid-template-columns:min(80svh,52vw) 1fr;gap:20px;align-items:center}#board{grid-row:1/4;margin:0}#keys{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}#actions{margin:0}header{top:10px;left:1%;right:1%}body:has(#play:not([hidden])) main{padding-top:65px}}
+@media(max-height:620px) and (max-width:599px){main{padding:69px 0 5px}#actions{margin-bottom:8px}#board{margin:7px 0}#bunny{height:26svh;margin:6px auto}.primary,.secondary{padding:11px}}
+@media(min-width:600px) and (max-height:450px){body:has(#play:not([hidden])) main{padding:62px 0 4px}#play{grid-template-columns:min(77svh,49vw) 1fr;gap:8px}#keys button{padding:5px 0}#keys{gap:6px}#actions button{padding:1px}main:has(#menu:not([hidden])){padding:8px}#menu{width:245px}#bunny{height:30svh;margin:4px auto}.primary,.secondary{padding:8px;margin-bottom:10px}}</style>
+<header><button id=home hidden aria-label="Main menu"></button><button id=sound></button><button id=palette aria-label=Appearance></button></header>
+<main><section id=menu><h1>Sud<span>o</span>ku</h1>
+<svg id=bunny viewBox="0 0 300 260" fill="white" stroke="#28484a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="150" cy="244" rx="115" ry="10" stroke="none" fill="#a1c8bd" opacity=".3"/>
+<path d="M101 92C53 -10 105 -24 128 75L160 74C171 -21 230 -7 189 90C254 139 203 182 147 178C68 179 49 124 101 92Z"/>
+<path d="M110 69L98 35M178 66L189 31" stroke="#ffb8b6" stroke-width="11"/>
+<path d="M104 86Q146 57 188 86" stroke="white" stroke-width="11"/>
+<path d="M115 110v5M176 110v5" stroke-width="9"/><path d="M136 119q5 9 10 0q5 9 10 0" fill="none" stroke-width="3"/>
+<path d="M94 125h10m84 0h10" stroke="#ffb0ae" stroke-width="10"/>
+<g transform="rotate(-6 146 185)"><rect x="71" y="140" width="151" height="105" rx="17" fill="var(--pop)"/><rect x="81" y="147" width="131" height="89" rx="10" stroke-width="2.5"/>
+<path d="M125 148v87m43 0v-87M82 177h129M82 206h129" stroke="#abc7c2" stroke-width="2"/>
+<g stroke="none" fill="#28484a" font-size="22" text-anchor="middle"><text x="103" y="170">2</text><text x="189" y="170">7</text><text x="146" y="200" fill="#ed8066">5</text><text x="103" y="229">9</text><text x="189" y="229">3</text></g></g>
+<g transform="rotate(30 225 175)"><rect x="214" y="92" width="24" height="111" rx="7" fill="#ffaeb0"/><path fill="#ffda77" d="M214 115h24v88l-12 24-12-24Z"/><path d="M214 203l12 24 12-24Z" fill="#ffe5c3"/><path d="M223 220h6M214 109h24"/></g>
+<ellipse cx="74" cy="169" rx="17" ry="14"/><ellipse cx="220" cy="166" rx="17" ry="14"/>
+<path d="M42 76q2 16 15 18-13 2-15 18-2-16-15-18 13-2 15-18ZM240 28q2 14 13 16-11 2-13 16-2-14-13-16 11-2 13-16Z" fill="#ffda77" stroke-width="3"/>
+<path d="M38 202l-7 7m19 1-3 10m210-21 9 6" stroke="#ffa4a0" stroke-width="6"/></svg>
+<button id=resume class=secondary hidden>Continue</button><button id=start class=primary>New game</button><button id=help>How to play</button></section>
+<section id=play hidden><div class=row><strong id=level></strong><span id=time></span><button id=pause aria-label=Pause></button></div><div id=board></div><div id=actions class=row></div><div id=keys class=row></div></section></main><dialog id=modal></dialog>
+<script src="game.js"></script></html>
+
